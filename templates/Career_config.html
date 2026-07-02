@@ -1,0 +1,44 @@
+{% extends "Aprendiz_config.html" %}
+
+{% block title %}SENA Attendance{% endblock %}
+
+{% block content %}
+
+
+<main class="container my-4">
+    <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h5 mb-0">Lista de Carreras</h2>
+            <a href="{{ url_for('career.Create_career') }}" class="btn btn-success btn-sm">
+                + Nueva Carrera
+            </a>
+        </div>
+        
+        <ul class="list-group">
+            {% if career.career %}
+                {% for carrera in career.career %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                        <div>
+                            <strong>{{ carrera }}</strong> 
+                        </div>
+                        
+                        <div>
+                            <a href="{{ url_for('career.Alter_career', career_name=carrera) }}" class="btn btn-warning btn-sm me-2">
+                                Editar
+                            </a>
+                            <a href="{{ url_for('career.Delete_career', career_name=carrera) }}" class="btn btn-danger btn-sm">
+                                Eliminar
+                            </a>
+                        </div>
+                    </li>
+                {% endfor %}
+            {% else %}
+                <li class="list-group-item text-muted text-center py-4">
+                    No hay carreras registradas
+                </li>
+            {% endif %}
+        </ul>
+    </div>
+</main>
+
+{% endblock %}

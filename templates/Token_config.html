@@ -1,0 +1,56 @@
+{% extends "Aprendiz_config.html" %}
+
+{% block title %}SENA Attendance{% endblock %}
+
+{% block content %}
+
+<main class="container my-4">
+    <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h5 mb-0">Lista de Fichas por Carrera</h2>
+            <a href="{{ url_for('token.Create_token') }}" class="btn btn-success btn-sm">
+                + Nuevo Token
+            </a>
+        </div>
+        
+        {% if token %}
+            {% for carrera, fichas in token.items() %}
+                <div class="card mb-3">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">{{ carrera }}</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if fichas %}
+                            <ul class="list-group">
+                                {% for ficha in fichas %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center py-2">
+                                        <div>
+                                            <strong>{{ ficha }}</strong>
+                                        </div>
+                                        
+                                        <div>
+                                            <a href="{{ url_for('token.Alter_token', career=carrera, old_token=ficha) }}" class="btn btn-warning btn-sm me-2">
+                                                Editar
+                                            </a>
+                                            <a href="{{ url_for('token.Delete_token', career=carrera, token_value=ficha) }}" class="btn btn-danger btn-sm">
+                                                Eliminar
+                                            </a>
+                                        </div>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-muted mb-0">No hay fichas en esta carrera</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info" role="alert">
+                No hay carreras registradas
+            </div>
+        {% endif %}
+    </div>
+</main>
+
+{% endblock %}
